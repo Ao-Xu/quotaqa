@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotaqa"
+version = "0.1.0"
+description = "Label quotas, paired errors, and answer-history interventions in language models"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.26.4,<2"]
+
+[project.optional-dependencies]
+data = ["pyarrow>=15"]
+figures = ["matplotlib==3.10.8"]
+gpu = [
+    "pyarrow>=15",
+    "torch==2.7.1",
+    "transformers==4.53.3",
+    "peft==0.15.2",
+    "accelerate>=1.0,<2",
+    "safetensors>=0.5",
+]
+dev = ["pytest>=8,<10", "ruff==0.15.6"]
+
+[project.scripts]
+quotaqa = "quotaqa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["quotaqa*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Standalone analyses configure threads and import upstream checks before execution.
+"analysis/**/*.py" = ["E402", "E741"]
+"src/quotaqa/estimate.py" = ["E741"]
