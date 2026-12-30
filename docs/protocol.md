@@ -1,5 +1,7 @@
 # Experimental protocol
 
+[Models and data sources](resources.md) · [BibTeX](references.bib)
+
 ## QNLI inputs
 
 The construction begins with four-question BatchPrompting requests. Each question, sentence and label is joined to its GLUE row. Use these filenames in a single directory.
